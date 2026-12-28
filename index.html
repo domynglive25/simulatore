@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Simulatore</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Simulatore">
+<meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1622" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="icon" href="icona-192.png">
+<style>
+:root{--bg:#f6f7f8;--ink:#13202f;--muted:#566373;--line:#dfe4e9;--sup:#fff;--acc:#143a5e;--accink:#fff;--oro:#c79a2b;--ko:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1622;--ink:#e9eef4;--muted:#a2b1c1;--line:#293849;--sup:#16222f;--acc:#d9b65a;--accink:#14202e;--oro:#d9b65a;--ko:#ff938d}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top,0px)) 22px 40px}
+h1{font-size:1.9rem;margin:0;letter-spacing:-.01em}h1::after{content:"";display:block;width:40px;height:3px;background:var(--oro);margin:14px 0 26px}
+input,button{width:100%;min-height:58px;border-radius:14px;font:inherit}
+input{border:1px solid var(--line);background:var(--sup);color:var(--ink);padding:0 16px;margin:8px 0 14px}
+button{border:0;background:var(--acc);color:var(--accink);font-weight:650;font-size:1.1rem}button:disabled{opacity:.5}
+.tenue{background:none;color:var(--muted);font-weight:400;font-size:1rem;text-decoration:underline;text-underline-offset:4px;margin-top:18px}
+ol{padding-left:1.4em;margin:0}li{margin:0 0 16px;padding-left:4px}.ko{color:var(--ko);font-weight:600;min-height:1.5em}
+.barra{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:18px 0 10px}.barra i{display:block;height:100%;width:0;background:var(--oro)}
+p{margin:0 0 14px}.m{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Simulatore</h1>
+<section id="aggiungi" hidden>
+<ol><li>Tocchi il tasto <b>Condividi</b>: il quadrato con la freccia in su. Se non lo vede, tocchi prima i tre puntini.</li><li>Tocchi <b>Aggiungi alla schermata Home</b>.</li><li>Lasci acceso <b>Apri come app web</b>, se c'è. Poi tocchi <b>Aggiungi</b>.</li><li>Chiuda qui e apra la nuova icona <b>Simulatore</b>.</li></ol>
+<button class="tenue" id="qui">Continuare qui senza icona</button>
+</section>
+<form id="chiave" hidden>
+<label for="pw">Scriva la password</label>
+<input id="pw" type="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false">
+<button id="entra">Aprire</button>
+<p class="ko" id="ko" role="alert"></p>
+<p class="m">Serve solo la prima volta. Usi il Wi-Fi: scarica circa 40 MB.</p>
+</form>
+<section id="scarica" hidden>
+<p id="dice">Preparo il Simulatore…</p>
+<div class="barra"><i id="bar"></i></div>
+<p class="m">Tenga aperta questa pagina.</p>
+<button id="ancora" hidden>Riprovare</button>
+</section>
+</main>
+<script src="guscio.js"></script>
+</body>
+</html>
