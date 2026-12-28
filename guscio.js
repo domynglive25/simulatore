@@ -8,10 +8,11 @@ const apri = async (k, b) => crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice
 const via = () => location.replace("app/index.html");
 const prendi = async u => { const r = await fetch(u, {cache: "no-store"}); if (!r.ok) throw new Error("rete"); return r; };
 async function installa(raw, info) {
-  mostra("scarica"); $("ancora").hidden = true; $("bar").style.width = "0"; $("dice").textContent = "Preparo il Simulatore…";
+  mostra("scarica"); $("ancora").hidden = true; $("bar").style.width = "0"; $("dice").textContent = localStorage.getItem("app-versione") ? "Aggiorno il Simulatore. Le Sue risposte restano." : "Preparo il Simulatore…";
   try {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    const k = await importa(raw), c = await caches.open("simulatore"), fatti = JSON.parse(localStorage.getItem("app-pacchi") || "{}"), miei = fatti.v === info.v ? fatti : {v: info.v, n: []};
+    const k = await importa(raw), c = await caches.open("simulatore"), fatti = JSON.parse(localStorage.getItem("app-pacchi") || "{}"), miei = fatti.v === info.v ? fatti : {v: info.v, n: []}, avevo = JSON.parse(localStorage.getItem("app-impronte") || "[]");
+    if (info.imp && await intero()) info.imp.forEach((x, i) => { if (avevo[i] === x && !miei.n.includes(i) && i < info.pacchi - 1) miei.n.push(i); });   /* aggiornamento: scarica solo i pacchi cambiati */
     for (let i = 0; i < info.pacchi; i++) {
       if (!miei.n.includes(i)) {
         const b = await apri(k, await (await prendi("p" + i + ".bin?v=" + info.v)).arrayBuffer());
@@ -22,7 +23,7 @@ async function installa(raw, info) {
       }
       $("bar").style.width = Math.round(100 * (i + 1) / info.pacchi) + "%"; $("dice").textContent = "Scaricato: " + (i + 1) + " di " + info.pacchi;
     }
-    localStorage.setItem("app-versione", info.v); localStorage.setItem("app-chiave", a64(raw)); localStorage.removeItem("app-pacchi"); via();
+    localStorage.setItem("app-versione", info.v); localStorage.setItem("app-chiave", a64(raw)); localStorage.setItem("app-impronte", JSON.stringify(info.imp || [])); localStorage.removeItem("app-pacchi"); via();
   } catch (e) {
     $("dice").textContent = e && e.name === "QuotaExceededError" ? "Sul telefono non c'è abbastanza spazio. Ne liberi un po' e tocchi Riprovare." : "Il collegamento si è interrotto. Tocchi Riprovare: riprende da qui.";
     $("ancora").hidden = false; $("ancora").onclick = () => installa(raw, info);
